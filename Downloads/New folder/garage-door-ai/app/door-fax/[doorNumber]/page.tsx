@@ -20,6 +20,7 @@ const sourceLabels: Record<DoorFaxEventRecord["sourceType"], string> = {
   tech_submission: "Tech Service Record",
   springsight_device: "SpringSight Device",
   springsight_analysis: "SpringSight Analysis",
+  model_event: "Model Diagnostic",
 };
 
 export default async function DoorFaxDoorPage({ params }: PageProps) {
@@ -92,6 +93,7 @@ export default async function DoorFaxDoorPage({ params }: PageProps) {
                   <SummaryChip label="Balance checks" value={String(timeline.sourceCounts.balanceChecks)} />
                   <SummaryChip label="Tech records" value={String(timeline.sourceCounts.techSubmissions)} />
                   <SummaryChip label="SpringSight analyses" value={String(timeline.sourceCounts.springSightAnalyses)} />
+                  <SummaryChip label="Model events" value={String(timeline.sourceCounts.modelEvents)} />
                 </div>
                 <p className="text-sm text-slate-300">
                   Door Fax is the long-term record layer. As more checks, service records, and

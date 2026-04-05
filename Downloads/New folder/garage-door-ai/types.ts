@@ -60,7 +60,8 @@ export type DoorFaxEventRecord = {
     | "balance_check"
     | "tech_submission"
     | "springsight_device"
-    | "springsight_analysis";
+    | "springsight_analysis"
+    | "model_event";
   sourceRecordId: string;
   title: string;
   summary: string;
@@ -78,6 +79,22 @@ export type DoorFaxTimeline = {
     techSubmissions: number;
     springSightDevices: number;
     springSightAnalyses: number;
+    modelEvents: number;
+  };
+};
+
+export type SpringSightDatasetStats = {
+  totalClips: number;
+  splits: Record<string, number>;
+  scenarios: Record<string, number>;
+  missing: {
+    video: string[];
+    frames: string[];
+    audio: string[];
+  };
+  files: {
+    clipInventory: boolean;
+    splitManifest: boolean;
   };
 };
 

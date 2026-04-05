@@ -27,7 +27,8 @@ type DoorFaxEventInput = {
     | "balance_check"
     | "tech_submission"
     | "springsight_device"
-    | "springsight_analysis";
+    | "springsight_analysis"
+    | "model_event";
   sourceRecordId: string;
   title: string;
   summary: string;
@@ -467,6 +468,7 @@ function buildSourceCounts(events: DoorFaxEventRecord[]) {
     techSubmissions: events.filter((event) => event.sourceType === "tech_submission").length,
     springSightDevices: events.filter((event) => event.sourceType === "springsight_device").length,
     springSightAnalyses: events.filter((event) => event.sourceType === "springsight_analysis").length,
+    modelEvents: events.filter((event) => event.sourceType === "model_event").length,
   };
 }
 
@@ -551,6 +553,19 @@ export async function appendDoorFaxEvent(input: DoorFaxEventInput) {
     created_at: new Date().toISOString(),
   };
   await saveEvent(record);
+}
+
+export async function appendDoorFaxModelEvent(doorNumber: string, input: Omit<DoorFaxEventInput, "doorId" | "propertyId" | "sourceType">) {
+  const timeline = await getDoorFaxTimeline(doorNumber);
+  if (!timeline) {
+    throw new Error(`Door Fax record not found for ${doorNumber}`);
+  }
+  await appendDoorFaxEvent({
+    doorId: timeline.door.id,
+    propertyId: timeline.property.id,
+    sourceType: "model_event",
+    ...input,
+  });
 }
 
 export async function getDoorFaxTimeline(doorNumber: string): Promise<DoorFaxTimeline | null> {
