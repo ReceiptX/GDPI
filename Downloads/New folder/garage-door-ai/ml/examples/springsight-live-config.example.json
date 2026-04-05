@@ -1,0 +1,18 @@
+{
+  "deviceId": "ssd_live_demo_001",
+  "apiBaseUrl": "http://localhost:3000",
+  "cameraSource": "0",
+  "audioDevice": null,
+  "captureDirectory": "ml/output/live",
+  "baselineJson": "ml/output/live/ssd_live_demo_001/baseline.json",
+  "crop": null,
+  "motionStartThreshold": 8.5,
+  "motionStopThreshold": 4.5,
+  "minMotionFrames": 4,
+  "quietSecondsToStop": 1.2,
+  "minClipSeconds": 3.5,
+  "maxClipSeconds": 18.0,
+  "cooldownSeconds": 1.0,
+  "sampleRate": 16000,
+  "preRollSeconds": 0.6
+}

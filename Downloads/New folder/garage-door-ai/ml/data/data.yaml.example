@@ -1,0 +1,15 @@
+# Copy this file to ml/data/data.yaml and adjust paths.
+path: ml/datasets/garage-door
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: torsion_spring
+  1: cable
+  2: drum
+  3: roller
+  4: sensor
+  5: track_damage
+  6: opener
+  7: hinge_damage

@@ -1,0 +1,125 @@
+{
+  "inputVideoPath": "C:/videos/sample-door-cycle.mp4",
+  "annotatedVideoPath": "C:/videos/output/sample-door-cycle-annotated.mp4",
+  "capturedAt": "2026-04-01T16:30:00Z",
+  "video": {
+    "max_vertical_difference_px": 29.0,
+    "normalized_lift_asymmetry": 0.14,
+    "twist_severity": 0.41,
+    "jerk_score": 0.48,
+    "smoothness_score": 0.49,
+    "variance_score": 0.42,
+    "tracked_frames": 228,
+    "fps": 29.97,
+    "frame_width": 1920,
+    "frame_height": 1080,
+    "left_start": [384.0, 918.0],
+    "right_start": [1536.0, 918.0],
+    "left_end": [405.0, 512.0],
+    "right_end": [1518.0, 486.0],
+    "api_metrics": {
+      "maxVerticalDifferencePx": 29.0,
+      "normalizedLiftAsymmetry": 0.14,
+      "twistSeverity": 0.41,
+      "jerkScore": 0.48,
+      "smoothnessScore": 0.49,
+      "varianceScore": 0.42,
+      "topSlopeDeg": -0.84,
+      "baselineTopSlopeDeg": -0.12,
+      "maxSlopeDeviationDeg": 3.4,
+      "slopeVarianceDeg": 0.92,
+      "inferredLowerEdgeSkewPx": 19.2,
+      "leftTravelPx": 388.0,
+      "rightTravelPx": 416.0,
+      "travelDeltaPx": 29.0,
+      "anchorTrackingConfidence": 0.93,
+      "analysisMode": "top_anchor_geometry",
+      "baselineUsed": true
+    }
+  },
+  "audio": {
+    "overall_severity": 0.51,
+    "screech_severity": 0.16,
+    "grinding_severity": 0.22,
+    "popping_severity": 0.63,
+    "hard_landing_severity": 0.21,
+    "repeated_event_count": 3,
+    "events": [
+      { "timestampSec": 1.8, "soundType": "popping", "severity": 0.54 },
+      { "timestampSec": 4.2, "soundType": "popping", "severity": 0.63 },
+      { "timestampSec": 6.7, "soundType": "grinding", "severity": 0.38 }
+    ],
+    "sample_rate": 48000,
+    "duration_sec": 8.1,
+    "api_metrics": {
+      "overallSeverity": 0.51,
+      "screechSeverity": 0.16,
+      "grindingSeverity": 0.22,
+      "poppingSeverity": 0.63,
+      "hardLandingSeverity": 0.21,
+      "repeatedEventCount": 3,
+      "events": [
+        { "timestampSec": 1.8, "soundType": "popping", "severity": 0.54 },
+        { "timestampSec": 4.2, "soundType": "popping", "severity": 0.63 },
+        { "timestampSec": 6.7, "soundType": "grinding", "severity": 0.38 }
+      ]
+    }
+  },
+  "fused": {
+    "doorHealthScore": 63,
+    "callbackRiskScore": 61,
+    "doorHealthLevel": "high",
+    "callbackRiskLevel": "high",
+    "trendDirection": "worsening",
+    "alertSeverity": "schedule_service",
+    "homeownerStatus": "service_recommended",
+    "recommendedAction": "Schedule service soon and inspect balance, lift symmetry, and abnormal noise sources.",
+    "companySummary": "Increasing imbalance trend detected.",
+    "homeownerSummary": "Service is recommended because the door shows possible wear or abnormal motion.",
+    "explanation": [
+      "Uneven left/right lift is above the watch threshold.",
+      "Door motion shows increased jerk or binding.",
+      "Repeated popping suggests possible spring or load changes.",
+      "The overall health trend is worsening compared with the prior sample."
+    ],
+    "safeNotice": "Informational only. Do not adjust springs, torsion hardware, opener force settings, or safety sensors."
+  },
+  "apiUploadPayload": {
+    "deviceId": "ssm_demo_002",
+    "capturedAt": "2026-04-01T16:30:00Z",
+    "sourceType": "phase1_video",
+    "video": {
+      "maxVerticalDifferencePx": 29.0,
+      "normalizedLiftAsymmetry": 0.14,
+      "twistSeverity": 0.41,
+      "jerkScore": 0.48,
+      "smoothnessScore": 0.49,
+      "varianceScore": 0.42,
+      "topSlopeDeg": -0.84,
+      "baselineTopSlopeDeg": -0.12,
+      "maxSlopeDeviationDeg": 3.4,
+      "slopeVarianceDeg": 0.92,
+      "inferredLowerEdgeSkewPx": 19.2,
+      "leftTravelPx": 388.0,
+      "rightTravelPx": 416.0,
+      "travelDeltaPx": 29.0,
+      "anchorTrackingConfidence": 0.93,
+      "analysisMode": "top_anchor_geometry",
+      "baselineUsed": true
+    },
+    "audio": {
+      "overallSeverity": 0.51,
+      "screechSeverity": 0.16,
+      "grindingSeverity": 0.22,
+      "poppingSeverity": 0.63,
+      "hardLandingSeverity": 0.21,
+      "repeatedEventCount": 3,
+      "events": [
+        { "timestampSec": 1.8, "soundType": "popping", "severity": 0.54 },
+        { "timestampSec": 4.2, "soundType": "popping", "severity": 0.63 },
+        { "timestampSec": 6.7, "soundType": "grinding", "severity": 0.38 }
+      ]
+    }
+  },
+  "warnings": []
+}

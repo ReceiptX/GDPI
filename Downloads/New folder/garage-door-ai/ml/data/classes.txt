@@ -1,0 +1,8 @@
+torsion_spring
+cable
+drum
+roller
+sensor
+track_damage
+opener
+hinge_damage

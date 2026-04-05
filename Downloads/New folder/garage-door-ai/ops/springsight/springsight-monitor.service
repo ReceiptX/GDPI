@@ -1,0 +1,18 @@
+[Unit]
+Description=SpringSight live garage door monitor
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/opt/garage-door-ai
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/garage-door-ai/.venv/bin/python -m ml.scripts.springsight_live_monitor --config /etc/springsight/springsight-live.json
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
