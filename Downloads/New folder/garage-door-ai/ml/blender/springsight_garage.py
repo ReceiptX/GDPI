@@ -78,8 +78,8 @@ def create_light():
 
 def set_render(output_path: Path, fps: int, duration: float):
     scene = bpy.context.scene
-    scene.render.engine = "BLENDER_EEVEE"
-    scene.eevee.taa_render_samples = 8
+    scene.render.engine = "BLENDER_WORKBENCH"
+    scene.render.image_settings.color_depth = "8"
     scene.render.resolution_x = 854
     scene.render.resolution_y = 480
     scene.render.fps = fps
