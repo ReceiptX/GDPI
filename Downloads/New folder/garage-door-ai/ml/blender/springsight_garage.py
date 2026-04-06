@@ -22,6 +22,7 @@ import json
 import math
 import os
 import random
+import subprocess
 import sys
 from pathlib import Path
 
@@ -77,20 +78,18 @@ def create_light():
 
 def set_render(output_path: Path, fps: int, duration: float):
     scene = bpy.context.scene
-    scene.render.engine = "CYCLES"
-    scene.cycles.samples = 32
-    scene.cycles.device = "GPU" if bpy.context.preferences.addons.get("cycles") else "CPU"
-    scene.render.resolution_x = 1280
-    scene.render.resolution_y = 720
+    scene.render.engine = "BLENDER_EEVEE"
+    scene.eevee.taa_render_samples = 8
+    scene.render.resolution_x = 854
+    scene.render.resolution_y = 480
     scene.render.fps = fps
     scene.frame_start = 1
     scene.frame_end = int(duration * fps)
     scene.render.filepath = str(output_path / "")
-    scene.render.image_settings.file_format = "FFMPEG"
-    scene.render.ffmpeg.format = "MPEG4"
-    scene.render.ffmpeg.codec = "H264"
-    scene.render.ffmpeg.constant_rate_factor = "PERC_LOSSLESS"
-    scene.render.ffmpeg.audio_codec = "AAC"
+
+    # Render PNG frames; we'll stitch to MP4 via ffmpeg afterward. Blender build lacks FFMPEG.
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGB"
 
 
 def animate_panels(panels, fps: int, duration: float, scenario: str):
@@ -174,7 +173,31 @@ def main():
     animate_panels(panels, fps=args.fps, duration=args.duration, scenario=args.scenario)
     set_render(video_path, fps=args.fps, duration=args.duration)
 
+    # Render PNG frames, then stitch into MP4 with ffmpeg.
+    frames_dir = output_dir / f"{args.clip_id}_frames"
+    frames_dir.mkdir(parents=True, exist_ok=True)
+    bpy.context.scene.render.filepath = str(frames_dir / args.clip_id)
     bpy.ops.render.render(animation=True)
+    pattern = str(frames_dir / f"{args.clip_id}####.png")
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-framerate",
+        str(args.fps),
+        "-i",
+        pattern,
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        str(video_path),
+    ]
+    subprocess.run(cmd, check=True)
+    # Clean up frames to save space
+    for png in frames_dir.glob("*.png"):
+        png.unlink()
+    frames_dir.rmdir()
+
     meta = {
         "clip_id": args.clip_id,
         "scenario": args.scenario,
