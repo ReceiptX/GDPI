@@ -79,6 +79,29 @@ ml/datasets/garage-door/
     test/
 ```
 
+## Full Dataset Generator (video + audio)
+
+To slice raw garage-door videos into model-ready clips with frames, audio, and splits:
+
+```bash
+python tools/generate_full_dataset.py ^
+  --input-dir raw_videos ^
+  --output-dir dataset ^
+  --labels-csv examples/dataset_labels_template.csv ^
+  --clip-seconds 3.5 ^
+  --stride-seconds 1.5 ^
+  --fps 24 ^
+  --frame-sample-rate 4 ^
+  --audio-rate 16000 ^
+  --val-ratio 0.15 ^
+  --test-ratio 0.15
+```
+
+Outputs land under `dataset/`:
+- `manifest.jsonl`, class index, stats
+- normalized clips, WAV audio, sampled frames
+- deterministic train/val/test splits and an `review_queue.jsonl` for unlabeled windows
+
 - Copy `ml/data/data.yaml.example` to `ml/data/data.yaml` and update paths if needed.
 
 Optional: extract frames from service videos.

@@ -622,13 +622,13 @@ export default function PhotoDropzone({ files, onFiles }: Props) {
           ref={galleryInputRef}
           type="file"
           multiple
-          accept="image/*"
+          accept="image/*,video/*"
           className="hidden"
           onChange={handleSelect}
           disabled={reachedLimit}
         />
         <span className="font-semibold text-emerald-300">Add photos or a short video</span>
-        <span className="text-xs text-slate-500">Phone gallery, files, and camera capture supported</span>
+        <span className="text-xs text-slate-500">Phone gallery, files, and camera capture supported (photos or videos)</span>
         <div className="flex gap-2 flex-wrap justify-center">
           <button
             type="button"

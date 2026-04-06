@@ -1,0 +1,5 @@
+source_file,start_sec,end_sec,label,issue_tags,confidence,notes
+garage1.mp4,0.0,6.0,normal,"",,baseline healthy cycle
+garage1.mp4,12.0,15.0,jerking,"jerk,shake",0.7,visible shudder on closing
+garage2.mov,4.0,7.5,hard_landing,"impact",0.8,door slams at bottom
+garage3.mp4,9.0,12.0,popping,"popping",0.6,sharp pops mid-open
